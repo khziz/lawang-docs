@@ -1,0 +1,244 @@
+# ==========================================================================
+#  LAWANG DOCS — mkdocs.yml
+#  Gaya: minimalis (putih/hitam, aksen hijau, tipografi sans-serif)
+#  Build : pip install -r requirements.txt && mkdocs serve
+# ==========================================================================
+
+# --------------------------------------------------------------------------
+# SITE
+# --------------------------------------------------------------------------
+site_name: Lawang Docs
+site_description: Dokumentasi Lawang — AMP (API Gateway Management Platform) dan DSP (Data Synchronization Platform)
+site_author: Moklaar
+site_url: https://docs.moklaar.cloud
+copyright: Copyright &copy; 2026 Moklaar
+
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+strict: false
+
+# Konversi {% hint %} GitBook -> admonition, perbaikan link folder, dan
+# penyuntikan aset tampilan (CSS/JS) tanpa file non-.md di dalam docs/.
+hooks:
+  - hooks/gitbook.py
+  - hooks/assets.py
+
+# --------------------------------------------------------------------------
+# THEME
+# --------------------------------------------------------------------------
+theme:
+  name: material
+  language: id
+  logo: assets/images/moklaar.png
+
+  # Satu font sans-serif untuk seluruh tampilan; kode pakai monospace.
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+  icon:
+    repo: fontawesome/brands/github
+    annotation: material/plus-circle-outline
+    previous: material/arrow-left
+    next: material/arrow-right
+
+  features:
+    # Navigasi: semua menu di sidebar (tanpa tab atas)
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.sections     # AMP / DSP jadi judul grup di sidebar
+    - navigation.indexes      # README.md = halaman induk grup
+    # navigation.prune sengaja dimatikan: fitur ini mengganti isi nav tiap
+    # halaman (headings halaman aktif disisipkan), sehingga sidebar tampak
+    # "ter-render ulang" saat berpindah menu, terutama di grup DSP.
+    - navigation.path         # breadcrumb
+    - navigation.top          # tombol kembali ke atas
+    - navigation.footer       # tombol Sebelumnya / Berikutnya
+
+    # Pencarian
+    - search.suggest
+    - search.highlight
+    - search.share
+
+    # Konten
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - content.footnote.tooltips
+
+    # Daftar isi kanan: biarkan diam, jangan ikut bergerak saat konten di-scroll.
+    # (Highlight item aktif tetap aktif lewat navigation.tracking)
+
+  # Warna sebenarnya didefinisikan di assets/theme.css (primary/accent: custom)
+  palette:
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Ikuti pengaturan sistem
+
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Beralih ke mode gelap
+
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Beralih ke mode terang
+
+# --------------------------------------------------------------------------
+# PLUGINS
+# --------------------------------------------------------------------------
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-\.]+'
+
+# --------------------------------------------------------------------------
+# MARKDOWN EXTENSIONS
+# --------------------------------------------------------------------------
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+
+  - toc:
+      permalink: "#"
+      toc_depth: 3
+
+  - pymdownx.details
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.caret
+  - pymdownx.tilde
+  - pymdownx.smartsymbols
+
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+
+  - pymdownx.tabbed:
+      alternate_style: true
+
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+# --------------------------------------------------------------------------
+# EXTRA
+# --------------------------------------------------------------------------
+extra:
+  generator: false
+
+# ==================================================
+# NAVIGATION
+# ==================================================
+nav:
+  - "Beranda": index.md
+  - "Apa itu Lawang?": apa-itu-lawang.md
+  - AMP:
+      - "Overview": amp/amp.md
+      - "Apa itu API gateway?": amp/api-gateway.md
+      - "Architecture & system requirements": amp/arsitektur.md
+      - "Konsep dasar": amp/konsep-dasar.md
+      - "Connection":
+          - amp/connection/README.md
+          - "HTTP": amp/connection/http.md
+          - "Database": amp/connection/database.md
+          - "JavaScript":
+              - amp/connection/javascript/README.md
+              - "Method JavaScript":
+                  - amp/connection/javascript/methods/README.md
+                  - "Mengenal script JavaScript": amp/connection/javascript/methods/mengenal-script.md
+                  - "Script pertama Anda": amp/connection/javascript/methods/script-pertama.md
+                  - "Istilah penting": amp/connection/javascript/methods/istilah.md
+                  - "Aturan dasar script": amp/connection/javascript/methods/aturan-dasar.md
+                  - "Data yang tersedia di script": amp/connection/javascript/methods/data-request.md
+                  - "Error dan timeout": amp/connection/javascript/methods/error-dan-timeout.md
+              - "Panduan per tugas":
+                  - amp/connection/javascript/buat-endpoint-api/README.md
+                  - "Memanggil API lain": amp/connection/javascript/buat-endpoint-api/panggil-api-lain.md
+                  - "Bekerja dengan database": amp/connection/javascript/buat-endpoint-api/bekerja-dengan-database.md
+                  - "Bekerja dengan file, CSV, dan Excel": amp/connection/javascript/buat-endpoint-api/bekerja-dengan-file.md
+                  - "Mengamankan data": amp/connection/javascript/buat-endpoint-api/keamanan-data.md
+                  - "Mengubah dan menyamarkan data": amp/connection/javascript/buat-endpoint-api/ubah-dan-samarkan-data.md
+                  - "Mengirim pesan dan memanggil SAP": amp/connection/javascript/buat-endpoint-api/kirim-pesan-dan-sap.md
+                  - "Mengatur job di scheduler": amp/connection/javascript/buat-endpoint-api/job-scheduler.md
+              - "Referensi method":
+                  - amp/connection/javascript/ringkasan-method/README.md
+                  - "Global tambahan": amp/connection/javascript/ringkasan-method/global-tambahan.md
+                  - "Utilitas & logging": amp/connection/javascript/ringkasan-method/utilitas-logging.md
+                  - "HTTP & response": amp/connection/javascript/ringkasan-method/http.md
+                  - "Database": amp/connection/javascript/ringkasan-method/database.md
+                  - "File, CSV, & Excel": amp/connection/javascript/ringkasan-method/file.md
+                  - "Hash, enkripsi, & tanda tangan": amp/connection/javascript/ringkasan-method/keamanan.md
+                  - "Masking & transformasi": amp/connection/javascript/ringkasan-method/masking-transformasi.md
+                  - "Messaging & SAP": amp/connection/javascript/ringkasan-method/messaging-sap.md
+                  - "Scheduler & sinkronisasi": amp/connection/javascript/ringkasan-method/scheduler.md
+                  - "Fungsi bawaan ECMAScript": amp/connection/javascript/ringkasan-method/bawaan-ecmascript.md
+                  - "Constructor bawaan": amp/connection/javascript/ringkasan-method/constructor-bawaan.md
+              - "Bantuan":
+                  - amp/connection/javascript/jebakan-umum/README.md
+                  - "Troubleshooting": amp/connection/javascript/jebakan-umum/pemecahan-masalah.md
+                  - "Validasi & batas dokumentasi": amp/connection/javascript/jebakan-umum/validasi-batas.md
+          - "gRPC": amp/connection/grpc.md
+          - "GraphQL": amp/connection/graphql.md
+          - "Load Balancer": amp/connection/load-balancer.md
+          - "Proxy": amp/connection/proxy.md
+          - "Asynchronous": amp/connection/asynchronous.md
+          - "Event-driven": amp/connection/event-driven.md
+          - "SAP RFC": amp/connection/sap-rfc.md
+      - "Filter": amp/filter.md
+      - "Consumer": amp/consumer.md
+      - "Settings": amp/settings.md
+      - "Study Case AMP":
+          - amp/study-case/README.md
+          - "1. Meneruskan request ke API partner": amp/study-case/01-proxy-http.md
+          - "2. Query database sebagai API": amp/study-case/02-database-sebagai-api.md
+          - "3. CRUD items dengan JavaScript": amp/study-case/03-crud-items-javascript.md
+          - "4. Menggabungkan API dan menyamarkan data": amp/study-case/04-aggregator-dan-masking.md
+          - "5. Akses per departemen": amp/study-case/05-akses-per-departemen.md
+      - "Port & arah connection": amp/lawang-ports.md
+  - DSP:
+      - "Overview": dsp/dsp.md
+      - "Scheduler job": dsp/scheduler-job.md
+      - "Sinkronisasi data": dsp/sinkronisasi.md
+      - "Instalasi & system requirements": dsp/instalasi.md
+      - "Membuat server, schedule, dan job": dsp/membuat-job.md
+      - "Script job": dsp/script-job.md
+      - "Study Case DSP":
+          - dsp/study-case/README.md
+          - "1. Sinkronisasi database setiap malam": dsp/study-case/01-direct-sync.md
+          - "2. Upsync: cabang ke pusat": dsp/study-case/02-upsync.md
+          - "3. Downsync: master data ke cabang": dsp/study-case/03-downsync.md
+          - "4. Orkestrasi beberapa job": dsp/study-case/04-orkestrasi-job.md
+          - "5. Sinkronisasi tabel SAP": dsp/study-case/05-sync-sap.md

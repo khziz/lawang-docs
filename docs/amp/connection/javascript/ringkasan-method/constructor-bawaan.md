@@ -1,4 +1,4 @@
-#  bawaan
+# Constructor bawaan
 
 Melengkapi daftar callable global engine. Constructor umumnya dipanggil dengan `new`. `String`, `Number`, `Boolean`, `Object`, `Array`, `Function`, `Date`, `RegExp`, dan `Error` juga bisa dipanggil sebagai fungsi biasa. `BigInt` dan `Symbol` **tidak boleh** memakai `new`.
 
