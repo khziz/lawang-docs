@@ -4,7 +4,7 @@ description: Gambaran besar Lawang, AMP, dan DSP, serta hubungan di antara kedua
 
 # Apa itu Lawang?
 
-**Lawang** adalah rangkaian platform dari Moklaar untuk mengelola API dan data. Lawang terdiri dari dua platform.
+**Lawang** adalah rangkaian platform dari Moklaar untuk mengelola API dan data. Lawang terdiri dari dua platform, yang antaranya:
 
 ## AMP: API Gateway Management Platform
 
@@ -20,7 +20,7 @@ Dengan AMP Anda dapat:
 
 ## DSP: Data Synchronization Platform
 
-DSP menjalankan **job terjadwal** untuk menyinkronkan data. Misalnya menyalin data dari database cabang ke database pusat setiap malam.
+DSP menjalankan **job terjadwal** untuk sinkronisasi data. Misalnya menyalin data dari database cabang ke database pusat setiap malam.
 
 Dengan DSP Anda dapat:
 

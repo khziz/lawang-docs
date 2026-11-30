@@ -24,12 +24,10 @@ Untuk menyajikan sebuah layanan lewat AMP, Anda menyusun tiga hal secara berurut
 | HTTP | Meneruskan request ke API lain | [Connection HTTP](connection/http.md) |
 | Database (SQL) | Menjadikan query SQL sebagai API | [Connection Database](connection/database.md) |
 | JavaScript | Membuat endpoint dengan script, tanpa upstream | [Connection JavaScript](connection/javascript/README.md) |
-| gRPC, GraphQL, Load Balancer, Proxy, Asynchronous, Event-driven, SAP RFC | Jenis connection lain | [Semua connection](connection/README.md) |
-
-## Alur consumer
-
-Setelah service siap, atur siapa yang boleh memakainya lewat [Consumer](consumer.md):
-
-```text
- GROUP → CLIENT → CREDENTIAL → GRANT SERVICE
-```
+| **gRPC** | Komunikasi antar-service lewat remote procedure call | [Connection gRPC](grpc.md) |
+| **GraphQL** | API berbasis query language | [Connection GraphQL](graphql.md) |
+| **Load Balancer** | Membagi traffic ke beberapa server | [Connection Load Balancer](load-balancer.md) |
+| **Proxy** | Perantara antara client dan server | [Connection Proxy](proxy.md) |
+| **Asynchronous** | Mengirim HTTP request otomatis saat event terjadi | [Connection Asynchronous](asynchronous.md) |
+| **Event-driven** | Proses yang dipicu event | [Connection Event-driven](event-driven.md) |
+| **SAP RFC** | Komunikasi dengan SAP lewat SAP RFC Adapter | [Connection SAP RFC](sap-rfc.md) |

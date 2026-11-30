@@ -71,3 +71,11 @@ export default function () {
   return $GT.response({ok: true});
 }
 ```
+
+## Info teknis method JavaScript
+
+|                     |                                                                                |
+| ------------------- | ------------------------------------------------------------------------------ |
+| Jumlah method `$GT` | 42                                                                             |
+| Helper global       | `atob`, `btoa`, `console.log`                                                  |
+| Engine JavaScript   | [Sobek](https://github.com/grafana/sobek) `v0.0.0-20261021132036-87a47258b7dc` |

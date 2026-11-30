@@ -8,15 +8,16 @@ description: >-
 
 # Lawang Documentation
 
-**Lawang** terdiri dari dua platform yang saling melengkapi: **AMP** untuk mengelola API gateway, dan **DSP** untuk menyinkronkan data antar database.
+**Lawang** terdiri dari dua platform yang saling melengkapi: yaitu **AMP** untuk mengelola API, dan **DSP** yang berfungsi untuk sinkronisasi data antar database.
 
-[Mulai dari AMP](amp/amp.md){ .md-button .md-button--primary }
-[Mulai dari DSP](dsp/dsp.md){ .md-button }
-[Apa itu Lawang?](apa-itu-lawang.md){ .md-button }
+[Apa itu Lawang?](apa-itu-lawang.md){ .md-button .md-button--primary }
+[Start AMP](amp/amp.md){ .md-button }
+[Start DSP](dsp/dsp.md){ .md-button }
+
 
 </div>
 
-## Dua platform, satu bahasa script
+## Dua platform dalam satu console
 
 <div class="grid cards" markdown>
 
@@ -32,19 +33,16 @@ description: >-
 
     ---
 
-    *Data Synchronization Platform.* Menyinkronkan data antar database dan menjalankan job terjadwal.
+    *Data Synchronization Platform.* Sinkronisasi data antar database dan menjalankan job yang bisa dijadwalkan.
 
     [:octicons-arrow-right-24: Overview DSP](dsp/dsp.md)
 
 </div>
 
-Keduanya memakai **script JavaScript** yang sama. Di AMP, script ini adalah bagian dari **Connection JavaScript**, dengan kumpulan **method** `$GT` yang siap dipakai. Di DSP, script yang sama dipakai di dalam **job**.
+Keduanya memakai **script JavaScript** yang sama. Di AMP, script ini adalah bagian dari **Connection JavaScript**, dengan kumpulan **method** `$GT` yang tersedia di lawang. Pada DSP, script yang sama bisa dipakai di dalam **job**.
 
-{% hint style="info" %}
-Semua nama (connection, job, topic, secret, URL, tabel) dalam contoh hanyalah **ilustrasi**. Sesuaikan dengan konfigurasi Anda.
-{% endhint %}
 
-## Pilih jalur Anda
+## Get Started
 
 <div class="grid cards" markdown>
 
@@ -56,7 +54,7 @@ Semua nama (connection, job, topic, secret, URL, tabel) dalam contoh hanyalah **
 
     [:octicons-arrow-right-24: Apa itu Lawang?](apa-itu-lawang.md)
 
--   :material-transit-connection-variant:{ .lg .middle } **Menghubungkan upstream atau database**
+-   :material-transit-connection-variant:{ .lg .middle } **Konfigurasi upstream atau data source external dengan amp**
 
     ---
 
@@ -72,7 +70,7 @@ Semua nama (connection, job, topic, secret, URL, tabel) dalam contoh hanyalah **
 
     [:octicons-arrow-right-24: Connection JavaScript](amp/connection/javascript/README.md)
 
--   :material-magnify:{ .lg .middle } **Mencari satu method `$GT`**
+-   :material-magnify:{ .lg .middle } **Kumpulan method-method `$GT` yang tersedia di lawang**
 
     ---
 
@@ -80,7 +78,7 @@ Semua nama (connection, job, topic, secret, URL, tabel) dalam contoh hanyalah **
 
     [:octicons-arrow-right-24: Ringkasan semua method](amp/connection/javascript/ringkasan-method/README.md)
 
--   :material-sync:{ .lg .middle } **Menyinkronkan data**
+-   :material-sync:{ .lg .middle } **Sinkronisasi data**
 
     ---
 
@@ -97,42 +95,3 @@ Semua nama (connection, job, topic, secret, URL, tabel) dalam contoh hanyalah **
     [:octicons-arrow-right-24: Study Case AMP](amp/study-case/README.md) · [Study Case DSP](dsp/study-case/README.md)
 
 </div>
-
-## Struktur dokumentasi
-
-```
-Lawang
-├─ AMP
-│   ├─ Overview & Architecture
-│   ├─ Connection
-│   │    ├─ HTTP
-│   │    ├─ Database
-│   │    ├─ JavaScript
-│   │    │    └─ Method JavaScript ($GT)
-│   │    ├─ gRPC
-│   │    ├─ GraphQL
-│   │    ├─ Load Balancer
-│   │    ├─ Proxy
-│   │    ├─ Asynchronous
-│   │    ├─ Event-driven
-│   │    └─ SAP RFC
-│   ├─ Filter
-│   ├─ Consumer
-│   ├─ Settings
-│   └─ Study Case AMP
-└─ DSP
-    ├─ Scheduler Job
-    ├─ Sinkronisasi (Direct, Upsync, Downsync)
-    ├─ Instalasi
-    ├─ Membuat Job
-    └─ Study Case DSP
-```
-
-## Info teknis method JavaScript
-
-|                     |                                                                                |
-| ------------------- | ------------------------------------------------------------------------------ |
-| Jumlah method `$GT` | 42                                                                             |
-| Helper global       | `atob`, `btoa`, `console.log`                                                  |
-| Engine JavaScript   | [Sobek](https://github.com/grafana/sobek) `v0.0.0-20261021132036-87a47258b7dc` |
-| Snapshot sumber     | `2ecee79c`                                                                     |

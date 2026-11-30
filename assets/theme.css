@@ -1,9 +1,10 @@
-/* ==========================================================================
-   Lawang Docs — design system
-   Minimalis ala Supabase: putih/hitam, satu aksen hijau, tanpa dekorasi berlebih.
-   ========================================================================== */
 
-/* ---------- 1. Design tokens ---------- */
+.md-typeset img.lw-center {
+  display: block;
+  margin: 1.2rem auto;
+  max-width: 100%;
+}
+
 :root {
   --lw-radius: 6px;
   --lw-accent: #17996a;

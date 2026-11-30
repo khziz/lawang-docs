@@ -1,6 +1,6 @@
 services:
   docs:
-    image: git.moklaar.cloud/lawang-docs:latest
+    image: git.moklaar.cloud/khziz/lawang-docs:latest
     ports:
       - "8000:8000"
     restart: unless-stopped
