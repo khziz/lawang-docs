@@ -4,11 +4,13 @@ description: "Tiga konsep inti AMP, yaitu Connection, Endpoint, dan Service."
 
 # Konsep dasar: Connection, Endpoint, Service
 
-Untuk menyajikan sebuah layanan lewat AMP, Anda menyusun tiga hal secara berurutan.
+![Konsep dasar Connection, Endpoint, Service](/assets/images/konsep-dasar.png){ .lw-center }
+
+Untuk menyajikan sebuah layanan lewat AMP, minimal harus setup 3 hal ini secara berurutan.
 
 ```text
  CONNECTION  →  ENDPOINT   →  SERVICE
- (ke mana)      (path asli)    (path yang dilihat consumer)
+ (Upstream/backend)      (path asli)    (path yang dilihat consumer)
 ```
 
 | Konsep | Arti | Contoh |

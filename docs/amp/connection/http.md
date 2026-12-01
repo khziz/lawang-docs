@@ -2,16 +2,22 @@
 description: "Menghubungkan AMP ke upstream HTTP/HTTPS: connection, endpoint, service."
 ---
 
-# Connection HTTP
+# HTTP
+
+
 
 Dipakai untuk meneruskan request ke **upstream HTTP/HTTPS**, misalnya API milik tim lain. Alurnya: buat **connection**, buat **endpoint**, lalu buat **service**.
 
 ## 1. Connection HTTP
 
+![Tampilan Connection HTTP](/assets/images/connection-http.png){ .lw-center }
+
+### Keterangan
+
 | Field | Isi |
 |---|---|
 | **Name** | Bebas. Nama identitas upstream |
-| **Base URL** | Domain atau IP upstream, misalnya `httpbin.org` |
+| **Host** | Domain atau IP upstream, misalnya `httpbin.org` |
 | **Protocol** | `HTTP` atau `HTTPS`. Harus sama dengan protokol upstream |
 
 ### Authentication
@@ -27,6 +33,8 @@ Jika upstream butuh autentikasi, pilih salah satu **tipe**:
 **Authentication Location** punya dua opsi: **Header** atau **Queries**. Sesuaikan dengan kebutuhan upstream.
 
 ### Circuit breaker
+
+![Pengaturan Circuit Breaker](/assets/images/circuit-breaker-settings.png){ .lw-center }
 
 Circuit breaker adalah **sakelar pengaman otomatis**. Ia menghentikan aliran request ke upstream yang sedang bermasalah, error, atau down.
 
@@ -48,6 +56,8 @@ Pengaturannya:
 
 ## 2. Endpoint HTTP
 
+![Tampilan Endpoint HTTP](/assets/images/endpoint-http.png){ .lw-center }
+
 | Field | Isi |
 |---|---|
 | **Connection type** | Pilih `HTTP` |
@@ -56,8 +66,11 @@ Pengaturannya:
 | **Access level** | `public`, `private`, atau `user`. Pilih sesuai kebutuhan |
 | **HTTP method** | Sesuai upstream: `GET`, `POST`, `PUT`, `PATCH`, `DELETE` |
 | **Skip activity log** | Tidak mencatat log endpoint ini ke Elasticsearch |
+| **Follow Redirection** | Jika diaktifkan akan meneruskan request ke direct upstream |
 
 ### Advanced configuration
+
+![Advanced Configuration HTTP](/assets/images/advanced-configuration-http.png){ .lw-center }
 
 | Setelan | Fungsi |
 |---|---|
@@ -72,6 +85,8 @@ Pengaturannya:
 
 ### Pengaturan CORS
 
+![Pengaturan CORS](/assets/images/pengaturan-cors.png){ .lw-center }
+
 | Setelan | Fungsi |
 |---|---|
 | **Allowed Origins** | Domain yang boleh mengakses dari browser |
@@ -82,6 +97,8 @@ Pengaturannya:
 | **Allow Private Network** | Mengizinkan request dari private network |
 
 ## 3. Service HTTP
+
+![Tampilan Service HTTP](/assets/images/service-http.png){ .lw-center }
 
 | Field | Isi |
 |---|---|

@@ -11,8 +11,8 @@ description: >-
 **Lawang** terdiri dari dua platform yang saling melengkapi: yaitu **AMP** untuk mengelola API, dan **DSP** yang berfungsi untuk sinkronisasi data antar database.
 
 [Apa itu Lawang?](apa-itu-lawang.md){ .md-button .md-button--primary }
-[Start AMP](amp/amp.md){ .md-button }
-[Start DSP](dsp/dsp.md){ .md-button }
+[Starting AMP](amp/amp.md){ .md-button }
+[Starting DSP](dsp/dsp.md){ .md-button }
 
 
 </div>

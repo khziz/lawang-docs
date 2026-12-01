@@ -170,7 +170,7 @@ nav:
       - "Apa itu API gateway?": amp/api-gateway.md
       - "Architecture & system requirements": amp/arsitektur.md
       - "Konsep dasar": amp/konsep-dasar.md
-      - "Connection":
+      - "Connection, Endpoint & Service":
           - amp/connection/README.md
           - "HTTP": amp/connection/http.md
           - "Database": amp/connection/database.md

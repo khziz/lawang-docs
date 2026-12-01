@@ -2,20 +2,42 @@
 description: "Menjadikan query SQL sebagai API lewat Connection Database."
 ---
 
-# Connection database
+# Database
 
-Mengubah **query SQL** menjadi API. Konsumen memanggil endpoint HTTP, dan AMP menjalankan query di database Anda.
+
+Mengubah **query SQL** menjadi API. Consumer memanggil endpoint HTTP, dan AMP menjalankan query di database yang sudah diintegrasikan.
 
 ## 1. Connection database
+
+
+![Tampilan Connection Database](/assets/images/connection-database.png){ .lw-center }
 
 | Field | Isi |
 |---|---|
 | **Name** | Bebas. Nama identitas sumber database |
 | **Host** | Alamat database, misalnya `localhost:5432`. Parameter tambahan boleh ditulis, misalnya `localhost:5432?sslmode=disable` |
-| **Driver** | `PostgreSQL`, `Oracle`, atau `MySQL` |
+| **Driver** | `PostgreSQL`, `Oracle`, `MySQL`, `XLSX`, `CSV` |
 | **Database, username, password** | Sesuai credential database yang akan dikonfigurasi |
 
+{% hint style="info" %}
+Jika memilih driver `xlsx` atau `csv`, maka field yang wajib diisi hanya name, dan `root directory`. `root directory` relative terhadap directory storage di server core. contoh:
+
+![Contoh Root Directory XLSX/CSV](/assets/images/root-directory-xlsx-csv.png){ .lw-center }
+
+{% endhint %}
+
+
+### Test connection
+DIgunakan untuk menguji koneksi database terhadap server yang dipilih. di sini setelah db sudah dikonfigurasi, bisa langsung klik button "Test connection", lalu akan muncul opsi target. Target di sini yaitu server-server atau agent-agent yang terintegrasi dengan console. 
+
+![Tampilan Test Connection Database](/assets/images/test-connection-database.png){ .lw-center }
+
+
 ## 2. Endpoint database
+
+![Tampilan Endpoint Database](/assets/images/endpoint-database.png){ .lw-center }
+
+### Keterangan tiap field
 
 | Field | Isi |
 |---|---|

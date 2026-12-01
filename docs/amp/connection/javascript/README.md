@@ -4,7 +4,8 @@ description: >-
   dengan script.
 ---
 
-# Connection JavaScript
+# JavaScript
+
 
 Berbeda dari Connection HTTP dan Database, Connection **JavaScript tidak memerlukan upstream**. Seluruh logika request dan response ditulis dengan **script JavaScript**.
 
@@ -12,9 +13,15 @@ AMP menyediakan kumpulan **method siap pakai** (kotak peralatan `$GT`) untuk mem
 
 ## 1. Connection JavaScript
 
-Buat connection bertipe JavaScript. Tidak ada alamat upstream yang perlu diisi.
+Buat connection bertipe JavaScript. Tidak ada alamat upstream yang perlu diisi. Cukup mendefinisakan nama koneksi saja. semua logic akan diatur di endpoint.
+
+![Tampilan Connection JavaScript](/assets/images/connection-javascript.png){ .lw-center }
 
 ## 2. Endpoint JavaScript
+
+![Tampilan Endpoint JavaScript](/assets/images/endpoint-javascript.png){ .lw-center }
+
+### Keterangan
 
 | Field                 | Isi                                                                  |
 | --------------------- | -------------------------------------------------------------------- |
@@ -25,28 +32,6 @@ Buat connection bertipe JavaScript. Tidak ada alamat upstream yang perlu diisi.
 | **HTTP method**       | `GET`, `POST`, `PUT`, `PATCH`, `DELETE`                              |
 | **Skip activity log** | Tidak mencatat log endpoint ini ke Elasticsearch                     |
 | **Script**            | Editor tempat Anda menulis script JavaScript                         |
-
-### Advanced configuration
-
-* request timeout
-* rate limit
-* request transformer
-* log transformer
-* request validation
-* CORS
-
-{% hint style="warning" %}
-Endpoint JavaScript **tidak** memiliki response transformer. Atur response lewat `$GT.response(...)` di dalam script.
-{% endhint %}
-
-## 3. Service JavaScript
-
-| Field               | Isi                          |
-| ------------------- | ---------------------------- |
-| **Path**            | Bebas                        |
-| **Connection type** | `JavaScript`                 |
-| **Connection**      | Connection yang sudah dibuat |
-| **Endpoint**        | Endpoint yang sudah dibuat   |
 
 ## Contoh script sederhana
 
@@ -80,5 +65,35 @@ Panduan lengkap method `$GT` ada di [Method JavaScript](methods/). Urutan belaja
 | Melihat contoh kasus utuh  | [Study Case AMP](../../study-case/)                      |
 
 {% hint style="info" %}
-Method yang sama juga dipakai pada **job di DSP** (mode scheduler). Lihat [DSP: Overview](../../../dsp/dsp.md).
+Method yang sama juga dipakai pada **job di DSP**. Lihat [DSP: Overview](../../../dsp/dsp.md).
 {% endhint %}
+
+### Advanced configuration
+
+* request timeout
+* rate limit
+* request transformer
+* log transformer
+* request validation
+* CORS
+
+{% hint style="warning" %}
+Endpoint JavaScript **tidak** memiliki response transformer. Atur response lewat `$GT.response(...)` di dalam script.
+{% endhint %}
+
+## 3. Service JavaScript
+
+![Tampilan Service JavaScript](/assets/images/service-javascript.png){ .lw-center }
+
+### Keterangan
+
+| Field               | Isi                          |
+| ------------------- | ---------------------------- |
+| **Path**            | Bebas                        |
+| **Connection type** | `JavaScript`                 |
+| **Connection**      | Connection yang sudah dibuat |
+| **Endpoint**        | Endpoint yang sudah dibuat   |
+
+
+
+
