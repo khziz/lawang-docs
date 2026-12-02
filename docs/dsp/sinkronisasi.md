@@ -8,9 +8,9 @@ DSP menyediakan tiga cara sinkronisasi, semuanya lewat fungsi `$GT.sync`.
 
 | Fitur        | Arah                | Keterangan                                            |
 | ------------ | ------------------- | ----------------------------------------------------- |
-| **Direct**   | database → database | Antar-database langsung                               |
-| **Upsync**   | agent → database    | Dari agent (misalnya kantor cabang) ke database pusat |
-| **Downsync** | database → agent    | Dari database pusat ke agent                          |
+| **Direct**   | database → database | Antar database langsung yang dihubungkan oleh core server                              |
+| **Upsync**   | agent → database    | Core mengirim perintah ke agent untuk menarik data dari core ke agent lalu sinkronisasi ke database target |
+| **Downsync** | database → agent    | Core mengirim data ke agent lalu akan disinkronisasikan ke database target                         |
 
 Masing-masing bisa memakai metode **insert** atau **upsert**.
 

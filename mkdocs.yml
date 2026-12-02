@@ -230,9 +230,9 @@ nav:
       - "Port & arah connection": amp/lawang-ports.md
   - DSP:
       - "Overview": dsp/dsp.md
+      - "Instalasi & system requirements": dsp/instalasi.md
       - "Scheduler job": dsp/scheduler-job.md
       - "Sinkronisasi data": dsp/sinkronisasi.md
-      - "Instalasi & system requirements": dsp/instalasi.md
       - "Membuat server, schedule, dan job": dsp/membuat-job.md
       - "Script job": dsp/script-job.md
       - "Study Case DSP":

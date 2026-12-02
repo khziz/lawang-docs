@@ -22,15 +22,11 @@ Pasang terlebih dulu:
 2. Golang
 3. PostgreSQL
 4. PgAdmin
-5. KMT
+5. KMT (Untuk database migration lawang)
 
 ## Setup awal
 
 1. Instalasi **Lawang Distribution**
-2. **Pull docker image**
-3. Konfigurasi **console** dan **core engine**
-4. **Buat instance database** Lawang
-
-{% hint style="info" %}
-Materi sumber merujuk ke catatan terpisah untuk detail langkah instalasi KMT dan setup awal. Langkah rincinya belum tercakup di sini, jadi tambahkan setelah catatan itu tersedia.
-{% endhint %}
+2. Instalasi **Agent**
+3. Konfigurasi **console**, **core dsp** dan **agent**
+4. Create Job dan schedule-nya

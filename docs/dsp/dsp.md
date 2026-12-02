@@ -4,11 +4,11 @@ description: "Overview DSP (Data Synchronization Platform), scheduler job, dan s
 
 # DSP: Data Synchronization Platform
 
-DSP adalah platform Lawang untuk **menyinkronkan data** dan **menjalankan job terjadwal**.
+DSP adalah platform Lawang untuk **sinkronisasi data** dan **menjalankan job secara manual maupun terjadwal**.
 
 ## Peta isi
 
-| Bagian | Isinya |
+| Topik | Pembahasan |
 |---|---|
 | [Scheduler job](scheduler-job.md) | Apa itu scheduler job dan tiga komponennya |
 | [Sinkronisasi data](sinkronisasi.md) | Direct, Upsync, Downsync, serta insert dan upsert |
@@ -19,8 +19,8 @@ DSP adalah platform Lawang untuk **menyinkronkan data** dan **menjalankan job te
 
 ## Urutan kerja yang umum
 
-1. Pasang Lawang dan siapkan lingkungan ([instalasi](instalasi.md)).
-2. Buat **server** yang ditandai sebagai scheduler.
+1. Install Lawang dan siapkan environment-nya ([instalasi](instalasi.md)).
+2. Buat **server** yang diset sebagai scheduler.
 3. Buat **schedule** (kapan dijalankan).
 4. Buat **job** (apa yang dijalankan), lalu isi script-nya.
 5. Pantau hasilnya lewat **Scheduler Log** (lihat [Settings AMP](../amp/settings.md#log)).
