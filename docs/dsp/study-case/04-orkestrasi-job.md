@@ -28,7 +28,6 @@ Setiap malam, dua impor (`import-a` dan `import-b`) harus selesai dulu. Setelah 
 ## Script job induk
 
 ```js
-$GT.log({run: $GT.run_id, step: 'start'});
 
 $GT.parallel(['import-a', 'import-b']);          // dua job bersamaan, tunggu keduanya
 
@@ -38,7 +37,6 @@ if (error !== null) {
   throw error;                                   // tandai job induk sebagai gagal
 }
 
-$GT.log({run: $GT.run_id, step: 'done'});
 ```
 
 ## Cara kerja

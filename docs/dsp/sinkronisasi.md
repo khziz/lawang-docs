@@ -4,7 +4,7 @@ description: Direct, Upsync, Downsync, serta metode insert dan upsert.
 
 # Sinkronisasi data
 
-DSP menyediakan tiga cara sinkronisasi, semuanya lewat fungsi `$GT.sync`.
+DSP menyediakan tiga cara sinkronisasi, semuanya lewat fungsi `$GT.sync()`.
 
 | Fitur        | Arah                | Keterangan                                            |
 | ------------ | ------------------- | ----------------------------------------------------- |
@@ -14,14 +14,14 @@ DSP menyediakan tiga cara sinkronisasi, semuanya lewat fungsi `$GT.sync`.
 
 Masing-masing bisa memakai metode **insert** atau **upsert**.
 
-## Insert atau upsert?
+## Insert & upsert
 
-| Metode     | Kapan                                      | Cara                                                        |
+| Metode     | keterangan                                      | perbedaan                                                        |
 | ---------- | ------------------------------------------ | ----------------------------------------------------------- |
 | **Insert** | Menambah data ke tabel tujuan              | **Tanpa** `identityFields`                                  |
 | **Upsert** | Perbarui bila sudah ada, tambah bila belum | **Dengan** `identityFields` (kolom penentu baris yang sama) |
 
-## Struktur dasar `$GT.sync`
+## Struktur dasar `$GT.sync()`
 
 ```js
 $GT.sync(
@@ -105,15 +105,20 @@ $GT.sync({
 
 **Upsert:** tambahkan `identityFields: ["field"]` pada tujuan.
 
-{% hint style="warning" %}
-Gunakan `agent` di **satu sisi saja**: di sumber untuk Upsync, di tujuan untuk Downsync. Mengisi agent di kedua sisi bukan kontrak relay.
-{% endhint %}
-
 {% hint style="info" %}
 Contoh Downsync pada slide materi menaruh `agent` di sumber, sama seperti Upsync. Di sini kami menaruhnya di **tujuan**, sesuai dokumentasi fungsi `$GT.sync`. Mohon dicek ulang.
 {% endhint %}
 
-## Sinkronisasi dari SAP
+## Child process
+
+Sebuah job dapat memanggil job lain. Di script, gunakan:
+
+* `$GT.run('kode-job')` untuk menjalankan satu job lain.
+* `$GT.parallel(['job-a', 'job-b'])` untuk menjalankan beberapa job lain secara bersamaan.
+
+Lihat [Script job](script-job.md).
+
+<!-- ## Sinkronisasi dari SAP
 
 Untuk menyalin tabel keluaran SAP ke database, gunakan `$GT.rfc_sync`. Lihat [Mengatur job di scheduler](../amp/connection/javascript/buat-endpoint-api/job-scheduler.md#menyinkronkan-tabel-sap-rfc_sync).
 
@@ -121,4 +126,4 @@ Untuk menyalin tabel keluaran SAP ke database, gunakan `$GT.rfc_sync`. Lihat [Me
 
 ## Study case
 
-Contoh lengkap setiap arah sinkronisasi ada di [Study Case DSP](study-case/).
+Contoh lengkap setiap arah sinkronisasi ada di [Study Case DSP](study-case/). -->

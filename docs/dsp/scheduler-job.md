@@ -2,30 +2,15 @@
 description: "Pengertian scheduler job dan tiga komponennya."
 ---
 
-# Scheduler job
+# Komponen DSP
 
 **Scheduler job** adalah mekanisme untuk menjalankan tugas atau proses **secara otomatis** pada waktu atau interval tertentu, tanpa perlu dijalankan manual.
 
-## Tiga komponen utama
+## Empat komponen utama
 
-| Komponen | Pertanyaan yang dijawab | Keterangan |
-|---|---|---|
-| **Trigger** | Apa yang memicu? | `manual`, `scheduler` (terjadwal), atau `child process` (dipanggil job lain) |
-| **Job / task** | Apa yang dijalankan? | Script yang berisi pekerjaan |
-| **Time** | Kapan dijalankan? | Jadwal cron |
-
-```text
- TRIGGER ──► JOB ──► (selesai)
-   ▲          ▲
-   │          └── dijalankan di SERVER scheduler
- manual / jadwal (cron) / job lain (child process)
-```
-
-## Child process
-
-Sebuah job dapat memanggil job lain. Di script, gunakan:
-
-* `$GT.run('kode-job')` untuk menjalankan satu job anak.
-* `$GT.parallel(['job-a', 'job-b'])` untuk menjalankan beberapa job anak bersamaan.
-
-Lihat [Script job](script-job.md).
+| Komponen  | Keterangan |
+|---|---|
+| **Schedule** | Tempat mengatur jadwal dijadwalkan, sesuai aturan cron |
+| **Job** | Tempat menulis script sinkronisasi |
+| **Core** | Core engine melakukan sinkronisasi data secara direct, atau memrintahkan agent untuk upsync maupun downsync |
+| **Agent** | Aplikasi pasif yang menunggu perintah dari core untuk menarik atau mengirimkan data |

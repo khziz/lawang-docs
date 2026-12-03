@@ -169,6 +169,7 @@ nav:
       - "Overview": amp/amp.md
       - "Apa itu API gateway?": amp/api-gateway.md
       - "Architecture & system requirements": amp/arsitektur.md
+      - "Instalasi & setup awal": amp/instalasi.md
       - "Konsep dasar": amp/konsep-dasar.md
       - "Connection, Endpoint & Service":
           - amp/connection/README.md
@@ -230,15 +231,13 @@ nav:
       - "Port & arah connection": amp/lawang-ports.md
   - DSP:
       - "Overview": dsp/dsp.md
-      - "Instalasi & system requirements": dsp/instalasi.md
-      - "Scheduler job": dsp/scheduler-job.md
+      - "Instalasi & Setup awal DSP": dsp/instalasi.md
+      - "Komponen DSP": dsp/scheduler-job.md
       - "Sinkronisasi data": dsp/sinkronisasi.md
-      - "Membuat server, schedule, dan job": dsp/membuat-job.md
-      - "Script job": dsp/script-job.md
+      - "Create schedule, dan job": dsp/membuat-job.md
       - "Study Case DSP":
           - dsp/study-case/README.md
-          - "1. Sinkronisasi database setiap malam": dsp/study-case/01-direct-sync.md
-          - "2. Upsync: cabang ke pusat": dsp/study-case/02-upsync.md
-          - "3. Downsync: master data ke cabang": dsp/study-case/03-downsync.md
+          - "1. Metode direct dengan Upsert": dsp/study-case/01-direct-sync.md
+          - "2. Metode upsync": dsp/study-case/02-upsync.md
+          - "3. Metode dowsync": dsp/study-case/03-downsync.md
           - "4. Orkestrasi beberapa job": dsp/study-case/04-orkestrasi-job.md
-          - "5. Sinkronisasi tabel SAP": dsp/study-case/05-sync-sap.md

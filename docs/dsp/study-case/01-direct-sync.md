@@ -1,4 +1,4 @@
-# 1. Sinkronisasi database setiap malam
+# 1. Sinkronisasi database dengan metode direct dengan Upsert
 
 ## Skenario
 
@@ -15,9 +15,8 @@ Data `items` di database operasional (`DB-SOURCE`) perlu disalin ke database lap
 
 ## Langkah
 
-1. **Server:** menu Server → Create new → isi name dan host → aktifkan **Set as scheduler** → Submit.
-2. **Schedule:** isi name dan description → atur cron (contoh `0 1 * * *`, setiap hari pukul 01:00) → gunakan **test syntax** → Submit.
-3. **Job:** isi name `sync-items` → atur timeout (opsional) → pilih schedule dan server → isi script → Submit.
+1. **Schedule:** isi name dan description → atur cron (contoh `0 1 * * *`, setiap hari pukul 01:00) → gunakan **test syntax** → Submit.
+2. **Job:** isi name `sync-items` → atur timeout (opsional) → pilih schedule dan server → isi script → Submit.
 
 {% hint style="info" %}
 Cron `0 1 * * *` adalah contoh umum. Gunakan fitur **test syntax** untuk memastikan formatnya diterima.
@@ -25,8 +24,7 @@ Cron `0 1 * * *` adalah contoh umum. Gunakan fitur **test syntax** untuk memasti
 
 ## Script
 
-```js
-$GT.log({run: $GT.run_id, step: 'start'});
+```
 
 $GT.sync({
   connection: "DB-SOURCE",
@@ -37,7 +35,6 @@ $GT.sync({
   identityFields: ["id"]
 }, {"worker": 4, "batchSize": 1000});
 
-$GT.log({run: $GT.run_id, step: 'done'});
 ```
 
 | Bagian                | Fungsi                                                           |
