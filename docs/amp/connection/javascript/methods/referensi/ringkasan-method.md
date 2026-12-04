@@ -68,7 +68,7 @@ Semua berada di [Keamanan](keamanan.md), mode G+S.
 | `$GT.transform` | G+S | Memetakan ulang struktur JSON | [Masking](masking-transformasi.md) |
 | `$GT.publish` | G+S | Mengirim pesan ke event backend | [Messaging & SAP](messaging-sap.md) |
 | `$GT.rfc` | G+S | Memanggil fungsi RFC SAP | [Messaging & SAP](messaging-sap.md) |
-| `$GT.run` | S | Menjalankan satu job anak | [Scheduler](scheduler.md) |
-| `$GT.parallel` | S | Menjalankan beberapa job anak paralel | [Scheduler](scheduler.md) |
+| `$GT.run` | S | Menjalankan satu job child | [Scheduler](scheduler.md) |
+| `$GT.parallel` | S | Menjalankan beberapa job child paralel | [Scheduler](scheduler.md) |
 | `$GT.sync` | S | Sinkronisasi database ke database | [Scheduler](scheduler.md) |
 | `$GT.rfc_sync` | S | Sinkronisasi tabel SAP ke database | [Scheduler](scheduler.md) |

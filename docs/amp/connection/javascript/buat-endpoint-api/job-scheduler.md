@@ -18,12 +18,12 @@ Method di halaman ini dipakai pada **script job di DSP**. Cara membuat server sc
 ## Menjalankan satu job (`run`)
 
 ```js
-$GT.run('import-items');                       // gagal = melempar error
-const error = $GT.run('import-items', false);  // gagal = mengembalikan teks error
+$GT.run('import-items');                       // gagal -> melempar error
+const error = $GT.run('import-items', false);  // gagal -> mengembalikan teks error
 if (error !== null) { $GT.log(error); }
 ```
 
-* Menunggu job anak selesai.
+* Menunggu job child selesai.
 * Kedalaman bersarang maksimum **8** tingkat.
 * `false` hanya menekan error **eksekusi**. Job yang tidak ditemukan tetap melempar error.
 

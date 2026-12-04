@@ -4,39 +4,39 @@ description: Gambaran besar Lawang, AMP, dan DSP, serta hubungan di antara kedua
 
 # Apa itu Lawang?
 
-**Lawang** adalah rangkaian platform dari Moklaar untuk mengelola API dan data. Lawang terdiri dari dua platform, yang antaranya:
+**Lawang** adalah rangkaian platform dari Moklaar untuk mengement API dan sinkronisasi data. Lawang terdiri dari dua platform, yang antaranya:
 
 ## AMP: API Gateway Management Platform
 
-AMP adalah **pintu masuk tunggal** bagi aplikasi (web atau mobile) yang ingin mengakses banyak layanan backend. Semua request lewat AMP, sehingga security, rate limit, logging, dan konfigurasi bisa diatur di satu tempat.
+AMP adalah **api gateway** bagi aplikasi (web atau mobile) yang ingin mengakses banyak layanan backend. Semua request lewat AMP, sehingga security, rate limit, logging, dan konfigurasi bisa diatur di satu tempat.
 
-Dengan AMP Anda dapat:
+Beberapa hal yang bisa dilakukan dengan AMP:
 
 * Mendaftarkan layanan backend sebagai **connection** (HTTP, database, JavaScript, dan lainnya).
-* Menentukan **endpoint** dan **service** yang dilihat konsumen.
-* Mengatur siapa yang boleh memanggil API lewat **consumer**.
+* Menentukan **endpoint** dan **service** yang dilihat konsumer.
+* Mengatur hak akses dengan **consumer**.
 * Memasang **filter**, rate limit, CORS, dan WAF.
-* Menulis **script JavaScript** pada Connection JavaScript, dengan bantuan method `$GT`.
+* Dst..
 
 ## DSP: Data Synchronization Platform
 
-DSP menjalankan **job terjadwal** untuk sinkronisasi data. Misalnya menyalin data dari database cabang ke database pusat setiap malam.
+DSP menjalankan **job** untuk sinkronisasi data. Job bisa dijalankan secara manual maupun otomatis dan terjadwal
 
 Dengan DSP Anda dapat:
 
 * Sinkronisasi database ke database (**Direct**).
-* Sinkronisasi dari agent ke pusat (**Upsync**) dan dari pusat ke agent (**Downsync**).
 * Menjadwalkan job dengan cron.
 * Menyusun alur job dengan script JavaScript.
+* Dst..
 
 ## Hubungan keduanya
 
 ```
               Script JavaScript (method $GT)
                /                         \
-        AMP (mode gateway)         DSP (mode scheduler)
+        AMP                              DSP 
    Connection JavaScript > endpoint     script pada job
-   merespons request HTTP             sinkronisasi + jadwal
+   merespons request HTTP             sinkronisasi (run manual atau terjadwal)
 ```
 
 |               | AMP                | DSP                                                   |

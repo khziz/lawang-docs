@@ -12,7 +12,7 @@ Baru belajar? Baca dulu [panduan langkah demi langkah](../buat-endpoint-api/job-
 
 ## `$GT.run`
 
-Menjalankan satu job anak dan **menunggu sampai selesai**.
+Menjalankan satu job child dan **menunggu sampai selesai**.
 
 ```js
 $GT.run(jobCode, exception?)
@@ -28,7 +28,7 @@ $GT.run(jobCode, exception?)
 {% hint style="info" %}
 * `exception=false` hanya menekan error **eksekusi** job. Error awal seperti job tidak ditemukan atau argumen kurang tetap melempar exception.
 * Kedalaman nested maksimum **8**.
-* Job anak mengikuti context dan batas kapasitas scheduler.
+* Job child mengikuti context dan batas kapasitas scheduler.
 {% endhint %}
 
 ```js
@@ -42,7 +42,7 @@ catch (err) { $GT.log(String(err)); }  // lookup tetap throw
 
 ## `$GT.parallel`
 
-Menjalankan beberapa job anak **secara paralel**, lalu menunggu semuanya selesai.
+Menjalankan beberapa job child **secara paralel**, lalu menunggu semuanya selesai.
 
 ```js
 $GT.parallel(jobCodes, exception?)

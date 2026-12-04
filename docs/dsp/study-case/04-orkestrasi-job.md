@@ -43,7 +43,7 @@ if (error !== null) {
 
 | Baris                   | Perilaku                                                                                                                    |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `$GT.parallel([...])`   | Menjalankan semua job anak bersamaan, lalu menunggu semuanya. Gagal pada salah satu membatalkan kelompok dan melempar error |
+| `$GT.parallel([...])`   | Menjalankan semua job child bersamaan, lalu menunggu semuanya. Gagal pada salah satu membatalkan kelompok dan melempar error |
 | `$GT.run('...', false)` | Menjalankan satu job dan **mengembalikan** teks error alih-alih melempar                                                    |
 | `throw error`           | Meneruskan error agar job induk ditandai gagal                                                                              |
 

@@ -8,6 +8,8 @@ Menu **Settings** mengatur keamanan dan perilaku seluruh server AMP.
 
 ## WAF
 
+![Tampilan WAF](/assets/images/waf.png){ .lw-center }
+
 WAF (Web Application Firewall) di AMP:
 
 * Berbasis **OWASP CRS** (Core Rule Set).
@@ -16,6 +18,8 @@ WAF (Web Application Firewall) di AMP:
 * Berisi aturan deteksi serangan yang sudah ditentukan dan teruji.
 
 ## Statistics server
+
+![Tampilan Statistics Server](/assets/images/statistics-server.png){ .lw-center }
 
 Halaman ini menampilkan kondisi server secara langsung.
 
@@ -27,7 +31,9 @@ Halaman ini menampilkan kondisi server secara langsung.
 
 ## General configs
 
-### Server
+### General Configuration
+
+![Tampilan General Configuration](/assets/images/general-configs.png){ .lw-center }
 
 | Setelan | Fungsi |
 |---|---|
@@ -40,13 +46,18 @@ Halaman ini menampilkan kondisi server secara langsung.
 | **Response Compression** | Mengecilkan ukuran response agar transfer lebih efisien |
 | **Case Sensitive Routes** | Menentukan apakah penulisan URL/route membedakan huruf besar dan kecil |
 
-### Log
+### Logging
+
+![Tampilan Logging 1](/assets/images/logging-1.png){ .lw-center }
+
+![Tampilan Logging 2](/assets/images/logging-2.png){ .lw-center }
 
 | Setelan | Fungsi |
 |---|---|
 | **System Log** | Log aktivitas utama sistem/server Lawang |
 | **Activity Log** | Log aktivitas yang terjadi pada aplikasi |
 | **Scheduler Log** | Log proses scheduler/job yang berjalan otomatis |
+| **Javascript Log** | Log proses yang di print ketika menggunakan method `$GT.log()` |
 | **Log Path** | Lokasi file log disimpan |
 | **Max Size** | Ukuran maksimum file log sebelum dirotasi (contoh di materi: 1024 MB) |
 | **Max Backups** | Jumlah file log lama yang disimpan (contoh: 3) |
@@ -54,6 +65,8 @@ Halaman ini menampilkan kondisi server secara langsung.
 | **Compress Old Logs** | Mengompresi log lama untuk menghemat storage (contoh: aktif) |
 
 ### CORS
+
+![Tampilan CORS](/assets/images/cors.png){ .lw-center }
 
 | Setelan | Fungsi |
 |---|---|
@@ -66,6 +79,8 @@ Halaman ini menampilkan kondisi server secara langsung.
 | **Allow Private Network** | Mengizinkan atau melarang request dari jaringan internal |
 
 ### Security headers
+
+![Tampilan Security Headers](/assets/images/security-headers.png){ .lw-center }
 
 Jika **Security Headers** aktif, AMP menambahkan header keamanan berikut.
 
@@ -84,5 +99,7 @@ Jika **Security Headers** aktif, AMP menambahkan header keamanan berikut.
 | **Origin-Agent-Cluster: ?1** | Mengaktifkan isolasi resource berdasarkan origin |
 
 ## Blacklist IP
+
+![Tampilan Blacklist IP](/assets/images/blacklist-ip.png){ .lw-center }
 
 Untuk memblokir IP tertentu. Ada kolom **Reason for blocking** (opsional) untuk mencatat alasan pemblokiran.

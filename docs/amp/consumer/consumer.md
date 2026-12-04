@@ -4,12 +4,13 @@ description: "Mengatur siapa yang boleh memanggil API: group, client, credential
 
 # Consumer
 
-**Consumer** adalah pihak yang memanggil API Anda. Bagian ini mengatur *siapa* boleh memanggil *apa*.
+Consumer adalah fitur dimana kita bisa mengatur dan mengelola hak akses pada tiap-tiap consumer yang consume APi yang sudah dikonfigurasikan dengan AMP. Ada 4 komponen utama consumer yaitu: group, client, credential, dan grant service
 
 ## Alur konfigurasi
 
+Alur untuk konfigurasi adalah dari membuat group, lalu client, lalu membuat credential
+
 ```text
- ENDPOINT ──► SERVICE        (sisi API: apa yang disajikan)
 
  GROUP ──► CLIENT ──► CREDENTIAL ──► GRANT SERVICE   (sisi consumer: siapa yang boleh)
 ```

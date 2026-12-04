@@ -8,11 +8,11 @@ description: >-
 
 # Lawang Documentation
 
-**Lawang** terdiri dari dua platform yang saling melengkapi: yaitu **AMP** untuk mengelola API, dan **DSP** yang berfungsi untuk sinkronisasi data antar database.
+**Lawang** terdiri dari dua platform yang saling melengkapi: yaitu **AMP**(Api gateway Management Platform) untuk mengelola API, dan **DSP**(Data synchronization Platform) yang berfungsi untuk sinkronisasi data antar database.
 
-[Apa itu Lawang?](apa-itu-lawang.md){ .md-button .md-button--primary }
-[Starting AMP](amp/amp.md){ .md-button }
-[Starting DSP](dsp/dsp.md){ .md-button }
+<!-- [Apa itu Lawang?](apa-itu-lawang.md){ .md-button .md-button--primary } -->
+[AMP Quick Start](amp/amp.md){ .md-button .md-button--primary }
+[DSP Quick Start](dsp/dsp.md){ .md-button }
 
 
 </div>
@@ -46,21 +46,21 @@ Keduanya memakai **script JavaScript** yang sama. Di AMP, script ini adalah bagi
 
 <div class="grid cards" markdown>
 
--   :material-compass-outline:{ .lg .middle } **Memahami gambaran besar**
+-   :material-compass-outline:{ .lg .middle } **Memahami Instalasi AMP**
 
     ---
 
-    Kenali Lawang, AMP, dan DSP serta hubungan di antara keduanya.
+    Instalasi console dan core serta penggunaan KMT untuk data migration
 
-    [:octicons-arrow-right-24: Apa itu Lawang?](apa-itu-lawang.md)
+    [:octicons-arrow-right-24: Instalasi & Setup Awal](amp/instalasi.md)
 
--   :material-transit-connection-variant:{ .lg .middle } **Konfigurasi upstream atau data source external dengan amp**
+-   :material-transit-connection-variant:{ .lg .middle } **Konfigurasi upstream dengan AMP**
 
     ---
 
     HTTP, database, gRPC, GraphQL, load balancer, dan connection lainnya.
 
-    [:octicons-arrow-right-24: Connection](amp/connection/README.md)
+    [:octicons-arrow-right-24: Connection, Endpoint & Service](amp/connection/README.md)
 
 -   :material-language-javascript:{ .lg .middle } **Menulis script untuk endpoint**
 

@@ -164,10 +164,10 @@ extra:
 # ==================================================
 nav:
   - "Beranda": index.md
-  - "Apa itu Lawang?": apa-itu-lawang.md
+  # - "Apa itu Lawang?": apa-itu-lawang.md
   - AMP:
       - "Overview": amp/amp.md
-      - "Apa itu API gateway?": amp/api-gateway.md
+      # - "Apa itu API gateway?": amp/api-gateway.md
       - "Architecture & system requirements": amp/arsitektur.md
       - "Instalasi & setup awal": amp/instalasi.md
       - "Konsep dasar": amp/konsep-dasar.md
@@ -211,6 +211,7 @@ nav:
                   - amp/connection/javascript/jebakan-umum/README.md
                   - "Troubleshooting": amp/connection/javascript/jebakan-umum/pemecahan-masalah.md
                   - "Validasi & batas dokumentasi": amp/connection/javascript/jebakan-umum/validasi-batas.md
+          - "File": amp/connection/file.md
           - "gRPC": amp/connection/grpc.md
           - "GraphQL": amp/connection/graphql.md
           - "Load Balancer": amp/connection/load-balancer.md
@@ -219,7 +220,10 @@ nav:
           - "Event-driven": amp/connection/event-driven.md
           - "SAP RFC": amp/connection/sap-rfc.md
       - "Filter": amp/filter.md
-      - "Consumer": amp/consumer.md
+      - "Mengelola hak akses": 
+          - amp/mengelola-hak-akses.md
+          - "Group, Client, Credential & Grant service": amp/consumer/consumer.md
+          - "Menentukan hak akses tiap endpoint": amp/consumer/akses-endpoint.md
       - "Settings": amp/settings.md
       - "Study Case AMP":
           - amp/study-case/README.md

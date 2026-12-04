@@ -237,7 +237,7 @@ html {
   color: var(--md-default-fg-color);
   background-color: var(--lw-faint);
 }
-/* Container grup: jangan beri padding dua kali (anaknya sudah punya padding) */
+/* Container grup: jangan beri padding dua kali (childnya sudah punya padding) */
 .md-sidebar .md-nav--primary .md-nav__link.md-nav__container { padding: 0; }
 .md-sidebar .md-nav--primary .md-nav__container > label.md-nav__link { padding: .4rem .4rem; }
 .md-nav__link .md-ellipsis,
@@ -334,6 +334,7 @@ html {
 /* ---------- 5. Konten ---------- */
 .md-content__inner { padding-top: .9rem; padding-bottom: 2rem; }
 .md-typeset { font-size: .8rem; line-height: 1.7; }
+.md-typeset img { max-width: 100%; height: auto; }
 
 .md-typeset h1 {
   font-weight: 600;
@@ -388,10 +389,12 @@ html {
 }
 
 /* ---------- 6. Tabel ---------- */
-.md-typeset__table { display: block; width: 100%; }
+.md-typeset__table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.md-typeset__scrollwrap { margin: 1em 0; }
 .md-typeset table:not([class]) {
   display: table;
   width: 100%;
+  min-width: 100%;
   font-size: .75rem;
   border: 1px solid var(--lw-border);
   border-radius: var(--lw-radius);
@@ -568,10 +571,19 @@ html {
 
 /* ---------- 12. Responsif ---------- */
 @media screen and (max-width: 76.1875em) {
-  /* Drawer juga dilebarkan supaya label panjang tidak terpotong.
-     Transform-nya sengaja tidak diubah: Material sudah menggeser sebesar
-     12.1rem, yaitu kebalikan dari `left: -12.1rem`-nya. */
+  /* Drawer dilebarkan supaya label panjang tidak terpotong. Material menutup
+     drawer dengan `left: -12.1rem` dan membukanya dengan `translateX(12.1rem)`.
+     Karena lebarnya sekarang 17rem, kedua nilai itu harus ikut diubah; kalau
+     tidak, saat tertutup masih tersisa 4.9rem drawer yang menutupi layar. */
   .md-sidebar--primary { width: 17rem; }
+  [dir="ltr"] .md-sidebar--primary { left: -17rem; }
+  [dir="rtl"] .md-sidebar--primary { right: -17rem; }
+  [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transform: translateX(17rem);
+  }
+  [dir="rtl"] [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transform: translateX(-17rem);
+  }
   .md-nav--primary .md-nav__title {
     display: block;
     background: var(--md-default-bg-color);
@@ -582,10 +594,22 @@ html {
   .md-nav__source { background: var(--lw-surface); }
 }
 @media screen and (max-width: 44.9375em) {
-  .md-typeset h1 { font-size: 1.6rem; }
-  .md-typeset h2 { font-size: 1.2rem; }
+  .md-main__inner { padding-left: .6rem; padding-right: .6rem; }
+  .md-content__inner { margin-left: 0; margin-right: 0; padding: .5rem 0 1.6rem; }
+  .md-typeset { font-size: .78rem; line-height: 1.65; }
+  .md-typeset h1 { font-size: 1.6rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .md-typeset h2 { font-size: 1.2rem; overflow-wrap: anywhere; }
+  .md-typeset h3 { font-size: 1rem; overflow-wrap: anywhere; }
   .lw-hero h1 { font-size: 1.8rem; }
-  .md-typeset table:not([class]) { font-size: .68rem; }
+  .lw-hero p { font-size: .84rem; }
+  .lw-hero .md-button { display: block; width: 100%; margin: .35rem 0; text-align: center; }
+  .md-typeset table:not([class]) { font-size: .68rem; min-width: 28rem; }
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td { padding: .45rem .55rem; word-break: normal; }
+  .md-typeset pre > code { font-size: .68rem; }
+  .md-typeset .md-clipboard { top: .25em; right: .25em; }
+  .md-footer__inner { padding: .5rem .6rem; }
+  .md-footer__link { flex: 1 1 100%; max-width: none; margin: .25rem 0; }
 }
 
 /* ---------- 13. Cetak ---------- */

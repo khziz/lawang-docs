@@ -2,7 +2,7 @@
 description: "Langkah instalasi dan konfigurasi awal Lawang Console, Core Engine, dan database."
 ---
 
-# Setup awal
+# Instalasi & Setup awal
 
 ## Instalasi Lawang
 

@@ -23,7 +23,7 @@ const error = $GT.run('import-items', false);  // gagal = mengembalikan teks err
 if (error !== null) { $GT.log(error); }
 ```
 
-* Menunggu job anak selesai.
+* Menunggu job child selesai.
 * Kedalaman bersarang maksimum **8** tingkat.
 * `false` hanya menekan error **eksekusi**. Job yang tidak ditemukan tetap melempar error.
 
