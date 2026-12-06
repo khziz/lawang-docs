@@ -4,15 +4,13 @@
  *    scrollTo() programatik untuk menengahkan link aktif).
  * 2. navigation.instant mengganti seluruh .md-container — termasuk sidebar —
  *    sehingga sidebar seolah "ter-render ulang" tiap kali ada link diklik.
- *    Kita pakai ulang shell sidebar dan hanya mengganti isi <nav>-nya, supaya
- *    elemen scrollwrap tidak pernah diganti.
- * 3. Posisi scroll dipulihkan tepat setelah <nav> diganti. Mengandalkan
+ *    Kita biarkan DOM baru tetap dipakai (agar state internal Material tetap
+ *    valid), lalu pulihkan posisi scroll sidebar.
+ * 3. Posisi scroll dipulihkan tepat setelah container diganti. Mengandalkan
  *    MutationObserver tidak aman: callback bisa keburu jalan sebelum swap,
  *    lalu browser meng-clamp scroll ke 0 saat <nav> lama dilepas.
  */
 (function () {
-  var NAV_SELECTOR = ".md-sidebar__scrollwrap > .md-sidebar__inner > .md-nav";
-
   /* --- 1. Blokir scrollTo() programatik pada wrapper sidebar --- */
   var originalScrollTo = Element.prototype.scrollTo;
   Element.prototype.scrollTo = function () {
@@ -22,7 +20,7 @@
     return originalScrollTo.apply(this, arguments);
   };
 
-  /* --- 2. Pakai ulang shell sidebar saat Material mengganti container --- */
+  /* --- 2. Pulihkan posisi scroll sidebar saat Material mengganti container --- */
   var originalReplaceWith = Element.prototype.replaceWith;
   Element.prototype.replaceWith = function () {
     var nodes = Array.prototype.slice.call(arguments);
@@ -35,16 +33,15 @@
     ) {
       /* Rekam posisi scroll sebelum container lama dilepas dari DOM. */
       var states = Array.prototype.slice
-        .call(this.querySelectorAll(".md-sidebar"))
-        .map(function (sidebar) {
-          var wrap = sidebar.querySelector(".md-sidebar__scrollwrap");
+        .call(this.querySelectorAll(".md-sidebar__scrollwrap"))
+        .map(function (wrap) {
+          var sidebar = wrap.closest(".md-sidebar");
           return {
-            sidebar: sidebar,
-            kind: sidebar.classList.contains("md-sidebar--primary")
-              ? "primary"
-              : "secondary",
-            wrap: wrap,
-            top: wrap ? wrap.scrollTop : 0,
+            kind:
+              sidebar && sidebar.classList.contains("md-sidebar--primary")
+                ? "primary"
+                : "secondary",
+            top: wrap.scrollTop,
           };
         });
       var newContainer = nodes[0];
@@ -56,15 +53,9 @@
         var freshSidebar = newContainer.querySelector(
           ".md-sidebar--" + state.kind
         );
-        if (!freshSidebar || !state.wrap) return;
-
-        /* Isi nav diambil dari halaman baru (state aktif & daftar isi benar). */
-        var oldNav = state.sidebar.querySelector(NAV_SELECTOR);
-        var freshNav = freshSidebar.querySelector(NAV_SELECTOR);
-        if (oldNav && freshNav) oldNav.replaceWith(freshNav);
-
-        /* Shell lama dipasang kembali, termasuk scrollwrap-nya. */
-        freshSidebar.replaceWith(state.sidebar);
+        if (!freshSidebar) return;
+        var wrap = freshSidebar.querySelector(".md-sidebar__scrollwrap");
+        if (!wrap) return;
 
         /* Pulihkan scroll setelah tinggi konten sempat berubah saat swap.
          * Beberapa frame dipakai karena Material menjadwalkan scroll-to-active
@@ -80,7 +71,7 @@
           setTimeout(function () {
             if (wrap.isConnected) wrap.scrollTop = top;
           }, 250);
-        })(state.wrap, state.top);
+        })(wrap, state.top);
       });
       return;
     }

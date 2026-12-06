@@ -51,9 +51,6 @@ theme:
     - navigation.tracking
     - navigation.sections     # AMP / DSP jadi judul grup di sidebar
     - navigation.indexes      # README.md = halaman induk grup
-    # navigation.prune sengaja dimatikan: fitur ini mengganti isi nav tiap
-    # halaman (headings halaman aktif disisipkan), sehingga sidebar tampak
-    # "ter-render ulang" saat berpindah menu, terutama di grup DSP.
     - navigation.path         # breadcrumb
     - navigation.top          # tombol kembali ke atas
     - navigation.footer       # tombol Sebelumnya / Berikutnya
@@ -70,8 +67,6 @@ theme:
     - content.tooltips
     - content.footnote.tooltips
 
-    # Daftar isi kanan: biarkan diam, jangan ikut bergerak saat konten di-scroll.
-    # (Highlight item aktif tetap aktif lewat navigation.tracking)
 
   # Warna sebenarnya didefinisikan di assets/theme.css (primary/accent: custom)
   palette:
@@ -172,45 +167,25 @@ nav:
       - "Instalasi & setup awal": amp/instalasi.md
       - "Konsep dasar": amp/konsep-dasar.md
       - "Connection, Endpoint & Service":
-          - amp/connection/README.md
+          - amp/connection/overview.md
           - "HTTP": amp/connection/http.md
           - "Database": amp/connection/database.md
           - "JavaScript":
-              - amp/connection/javascript/README.md
+              - amp/connection/javascript/overview.md
               - "Method JavaScript":
-                  - amp/connection/javascript/methods/README.md
-                  - "Mengenal script JavaScript": amp/connection/javascript/methods/mengenal-script.md
-                  - "Script pertama Anda": amp/connection/javascript/methods/script-pertama.md
-                  - "Istilah penting": amp/connection/javascript/methods/istilah.md
-                  - "Aturan dasar script": amp/connection/javascript/methods/aturan-dasar.md
-                  - "Data yang tersedia di script": amp/connection/javascript/methods/data-request.md
-                  - "Error dan timeout": amp/connection/javascript/methods/error-dan-timeout.md
-              - "Panduan per tugas":
-                  - amp/connection/javascript/buat-endpoint-api/README.md
-                  - "Memanggil API lain": amp/connection/javascript/buat-endpoint-api/panggil-api-lain.md
-                  - "Bekerja dengan database": amp/connection/javascript/buat-endpoint-api/bekerja-dengan-database.md
-                  - "Bekerja dengan file, CSV, dan Excel": amp/connection/javascript/buat-endpoint-api/bekerja-dengan-file.md
-                  - "Mengamankan data": amp/connection/javascript/buat-endpoint-api/keamanan-data.md
-                  - "Mengubah dan menyamarkan data": amp/connection/javascript/buat-endpoint-api/ubah-dan-samarkan-data.md
-                  - "Mengirim pesan dan memanggil SAP": amp/connection/javascript/buat-endpoint-api/kirim-pesan-dan-sap.md
-                  - "Mengatur job di scheduler": amp/connection/javascript/buat-endpoint-api/job-scheduler.md
-              - "Referensi method":
-                  - amp/connection/javascript/ringkasan-method/README.md
-                  - "Global tambahan": amp/connection/javascript/ringkasan-method/global-tambahan.md
-                  - "Utilitas & logging": amp/connection/javascript/ringkasan-method/utilitas-logging.md
-                  - "HTTP & response": amp/connection/javascript/ringkasan-method/http.md
-                  - "Database": amp/connection/javascript/ringkasan-method/database.md
-                  - "File, CSV, & Excel": amp/connection/javascript/ringkasan-method/file.md
-                  - "Hash, enkripsi, & tanda tangan": amp/connection/javascript/ringkasan-method/keamanan.md
-                  - "Masking & transformasi": amp/connection/javascript/ringkasan-method/masking-transformasi.md
-                  - "Messaging & SAP": amp/connection/javascript/ringkasan-method/messaging-sap.md
-                  - "Scheduler & sinkronisasi": amp/connection/javascript/ringkasan-method/scheduler.md
-                  - "Fungsi bawaan ECMAScript": amp/connection/javascript/ringkasan-method/bawaan-ecmascript.md
-                  - "Constructor bawaan": amp/connection/javascript/ringkasan-method/constructor-bawaan.md
-              - "Bantuan":
-                  - amp/connection/javascript/jebakan-umum/README.md
-                  - "Troubleshooting": amp/connection/javascript/jebakan-umum/pemecahan-masalah.md
-                  - "Validasi & batas dokumentasi": amp/connection/javascript/jebakan-umum/validasi-batas.md
+                  - amp/connection/javascript/methods/overview.md
+                  - "Aturan dasar": amp/connection/javascript/methods/aturan-dasar.md
+                  - "Script pertama": amp/connection/javascript/methods/script-pertama.md
+                  - "Utilitas": amp/connection/javascript/methods/utilitas.md
+                  - "HTTP & response": amp/connection/javascript/methods/http.md
+                  - "Database": amp/connection/javascript/methods/database.md
+                  - "File, CSV, & Excel": amp/connection/javascript/methods/file.md
+                  - "Hash, enkripsi, & signing": amp/connection/javascript/methods/keamanan.md
+                  - "Masking & transformasi": amp/connection/javascript/methods/masking-transformasi.md
+                  - "Messaging & SAP": amp/connection/javascript/methods/messaging-sap.md
+                  - "Scheduler & sinkronisasi": amp/connection/javascript/methods/scheduler.md
+                  - "Bawaan JavaScript": amp/connection/javascript/methods/bawaan-js.md
+                  - "Jebakan umum & troubleshooting": amp/connection/javascript/methods/jebakan-umum.md
           - "File": amp/connection/file.md
           - "gRPC": amp/connection/grpc.md
           - "GraphQL": amp/connection/graphql.md
@@ -219,14 +194,22 @@ nav:
           - "Asynchronous": amp/connection/asynchronous.md
           - "Event-driven": amp/connection/event-driven.md
           - "SAP RFC": amp/connection/sap-rfc.md
-      - "Filter": amp/filter.md
+          - "Advance Configuration": amp/connection/advance-configuration.md
+      - "Filter":
+          - amp/filter/overview.md
+          - "Fitur-fitur pada filter": amp/filter/filter.md
+          - "Memasang filter": amp/filter/pasang.md
       - "Mengelola hak akses": 
-          - amp/mengelola-hak-akses.md
+          - amp/consumer/overview.md
           - "Group, Client, Credential & Grant service": amp/consumer/consumer.md
-          - "Menentukan hak akses tiap endpoint": amp/consumer/akses-endpoint.md
+          - "Menentukan hak akses pada endpoint": amp/consumer/akses-endpoint.md
       - "Settings": amp/settings.md
+      - "Pricing":
+          - amp/pricing/overview.md
+          - "Konfigurasi Pricing": amp/pricing/konfigurasi-pricing.md
+          - "Memberi harga pada endpoint": amp/pricing/pasang-pricing.md
       - "Study Case AMP":
-          - amp/study-case/README.md
+          - amp/study-case/permulaan.md
           - "1. Meneruskan request ke API partner": amp/study-case/01-proxy-http.md
           - "2. Query database sebagai API": amp/study-case/02-database-sebagai-api.md
           - "3. CRUD items dengan JavaScript": amp/study-case/03-crud-items-javascript.md
@@ -240,7 +223,7 @@ nav:
       - "Sinkronisasi data": dsp/sinkronisasi.md
       - "Create schedule, dan job": dsp/membuat-job.md
       - "Study Case DSP":
-          - dsp/study-case/README.md
+          - dsp/study-case/permulaan.md
           - "1. Metode direct dengan Upsert": dsp/study-case/01-direct-sync.md
           - "2. Metode upsync": dsp/study-case/02-upsync.md
           - "3. Metode dowsync": dsp/study-case/03-downsync.md

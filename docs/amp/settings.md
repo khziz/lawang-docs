@@ -2,7 +2,7 @@
 description: "WAF, statistics server, general configs, dan blacklist IP di AMP."
 ---
 
-# Pengaturan
+# Setting
 
 Menu **Settings** mengatur keamanan dan perilaku seluruh server AMP.
 
@@ -21,13 +21,21 @@ WAF (Web Application Firewall) di AMP:
 
 ![Tampilan Statistics Server](/assets/images/statistics-server.png){ .lw-center }
 
-Halaman ini menampilkan kondisi server secara langsung.
+Halaman ini menampilkan kondisi statistics server secara langsung (real-time).
 
-| Kelompok | Informasi |
+| Properti | Informasi |
 |---|---|
-| Status | Status server (misalnya ONLINE), alamat HTTP dan gRPC |
-| Sistem | Sistem operasi, versi Go, arsitektur, jumlah worker, uptime, versi Lawang, mode prefork |
-| Resource | Pemakaian CPU, beban Lawang, jumlah core CPU, pemakaian memori, memori bebas |
+| Status server | Nama server, status (misalnya ONLINE), serta alamat HTTP dan gRPC |
+| Sistem | Sistem operasi (OS), versi Go, arsitektur, uptime, versi Lawang, jumlah worker, mode prefork |
+| Ringkasan connection | Jumlah connection per tipe: HTTP, Database (SQL), File, JavaScript, gRPC, GraphQL, Load Balancer, Proxy, Asynchronous, Event Driven |
+| Cache Performance | Hit rate, persentase hits dan misses, total request cache, waktu update terakhir |
+| Active Connections | Daftar koneksi yang sedang aktif (menampilkan "No connections" jika tidak ada) |
+| CPU Usage | Beban CPU Lawang, beban CPU OS, jumlah core CPU |
+| Memory Usage | Pemakaian memori Lawang, pemakaian memori OS, memori bebas dari total memori |
+| Grafik CPU Load | Grafik beban CPU Lawang dan OS terhadap waktu |
+| Grafik Memory Usage | Grafik pemakaian memori Lawang, OS, dan memori bebas terhadap waktu |
+
+Di bagian atas halaman terdapat tombol **Restart Server** untuk me-restart server dan **Back to server** untuk kembali ke halaman server.
 
 ## General configs
 

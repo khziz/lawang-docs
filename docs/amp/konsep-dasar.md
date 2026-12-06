@@ -6,6 +6,8 @@ description: "Tiga konsep inti AMP, yaitu Connection, Endpoint, dan Service."
 
 ## Pengenalan dashboard AMP
 
+![Pengenalan dashboard Lawang](/assets/images/pengenalan-dashboard-lawang.png){ .lw-center }
+
 ![Dashboard AMP](/assets/images/dashboard-amp.png){ .lw-center }
 
 Seperti bisa dilihat di gambar, dashboard lawang memiliki banyak sekali fitur-fitur yang menunjang untuk mangelola API. Setelah login, kita akan langsung diarahkan ke halaman dashboard. Dashboard tersebur merupakan dashboard kibana yang berguna untuk monitoring request-request yang masuk ke AMP.

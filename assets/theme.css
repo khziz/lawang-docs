@@ -288,6 +288,15 @@ html {
   border-left: 0;
 }
 
+/* Animasi buka/tutup dropdown sidebar lebih halus */
+.md-sidebar--primary .md-nav__toggle ~ .md-nav {
+  transition: grid-template-rows .24s cubic-bezier(.22,.61,.36,1), opacity .18s ease, visibility 0s .24s;
+}
+.md-sidebar--primary .md-nav__toggle:checked ~ .md-nav,
+.md-sidebar--primary .md-nav__toggle.md-toggle--indeterminate ~ .md-nav {
+  transition: grid-template-rows .24s cubic-bezier(.22,.61,.36,1), opacity .18s ease .03s, visibility 0s;
+}
+
 /* Judul grup (AMP / DSP): label kecil, jarak hemat */
 .md-sidebar .md-nav--primary .md-nav__item--section { margin-top: 1.1rem !important; }
 .md-sidebar .md-nav--primary .md-nav__item--section > .md-nav__link {
@@ -334,7 +343,12 @@ html {
 /* ---------- 5. Konten ---------- */
 .md-content__inner { padding-top: .9rem; padding-bottom: 2rem; }
 .md-typeset { font-size: .8rem; line-height: 1.7; }
-.md-typeset img { max-width: 100%; height: auto; }
+.md-typeset img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--lw-border);
+}
 
 .md-typeset h1 {
   font-weight: 600;

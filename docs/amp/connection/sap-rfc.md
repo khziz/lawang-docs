@@ -10,10 +10,7 @@ description: >-
 
 ## Model komunikasi
 
-```
-  AMP  ──HTTP──►  SAP RFC Adapter  ──RFC──►  SAP
-  AMP  ◄─HTTP───  SAP RFC Adapter  ◄─RFC───  SAP
-```
+![Tampilan Connection file](/assets/images/flow-sap.png){ .lw-center }
 
 | Pihak         | Protokol |
 | ------------- | -------- |
@@ -36,8 +33,4 @@ Dari script JavaScript, gunakan method `$GT.rfc` (satu kali panggil) atau `$GT.r
 * [Mengirim pesan dan memanggil SAP](javascript/buat-endpoint-api/kirim-pesan-dan-sap.md)
 * [`$GT.rfc_sync` di DSP](../../dsp/study-case/05-sync-sap.md)
 
-## Konfigurasi
 
-{% hint style="info" %}
-Materi sumber saat ini hanya menjelaskan **model komunikasi**. Langkah pengisian field connection, endpoint, dan service belum tersedia, jadi bagian tersebut perlu dilengkapi setelah materinya ada.
-{% endhint %}

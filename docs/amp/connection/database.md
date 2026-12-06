@@ -79,6 +79,12 @@ Endpoint database **tidak** memiliki response transformer.
 
 ## 3. Service database
 
+
+![Tampilan Endpoint Database](/assets/images/endpoint-database.png){ .lw-center }
+
+### Keterangan tiap field
+
+
 | Field | Isi |
 |---|---|
 | **Path** | Bebas |

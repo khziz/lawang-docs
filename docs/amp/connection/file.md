@@ -1,102 +1,73 @@
 ---
-description: >-
-  Request validation, request transformer, response transformer, dan log
-  transformer.
+description: "Connection GraphQL di AMP v3.0 untuk API berbasis query language."
 ---
 
-# Filter
+# File
 
-Filter dipasang pada **endpoint** untuk memeriksa atau mengubah data yang lewat. Ada empat jenis.
+Proxy digunakan untuk meneruskan permintaan (request) ke seluruh service pada sebuah upstream tanpa perlu mendefinisikan endpoint-nya satu per satu.
 
-| Filter                   | Fungsi                                                    | Format      |
-| ------------------------ | --------------------------------------------------------- | ----------- |
-| **Request validation**   | Memastikan request (body, headers, queries) sesuai aturan | JSON Schema |
-| **Request transformer**  | Mengubah body request agar sesuai kebutuhan               | GJSON       |
-| **Response transformer** | Mengubah body response agar sesuai kebutuhan              | GJSON       |
-| **Log transformer**      | Mengubah isi log, baik request maupun response            | GJSON       |
 
-{% hint style="warning" %}
-Endpoint **database** dan **JavaScript** tidak memiliki response transformer.
-{% endhint %}
 
-## Request validation
+## Create Connection file
 
-Berfungsi menangani request (body, headers, queries) agar sesuai persyaratan yang Anda tentukan. Formatnya mengikuti **JSON Schema**.
+Pada connection file memiliki 3 protocol, tiap protocol memiliki cara konfigirasi yang berbeda.
 
-**Contoh:** wajib mengirim query `startdate` dan `enddate` berformat `YYYY-MM-DD`, masing-masing satu nilai.
+##Protocol File
+Pada protocol file, lokasi file berada di dalam direcotry storage core
 
-```json
-{
-  "queries": {
-    "schema": {
-      "type": "object",
-      "required": ["startdate", "enddate"],
-      "properties": {
-        "startdate": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 1,
-          "items": {
-            "type": "string",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-          }
-        },
-        "enddate": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 1,
-          "items": {
-            "type": "string",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-          }
-        }
-      }
-    },
-    "message": "Invalid Parameters",
-    "code": 400
-  }
-}
-```
+![Tampilan Connection file](/assets/images/file-file.png){ .lw-center }
 
-Cara membacanya:
+### Keterangan
 
-* Kunci `queries` menandakan bagian request yang diperiksa.
-* `schema` berisi aturan JSON Schema. Nilai query berbentuk **array**, jadi tipenya `array` dengan `items` bertipe string.
-* `required` menyebut field yang wajib ada.
-* `message` dan `code` adalah response yang dikirim bila request tidak lolos (di sini `400 Invalid Parameters`).
+| Field | Isi |
+|---|---|
+| **Name** | Nama bisa diisi bebas |
+| **Protocol** | Pilih opsi File |
+| **Root directory** | Alamat tempat kita menyimpan file, misal di directory storage kita membuat folder baru bernama `rahasia`, maka root directory bisa diisi `/rahasia` |
+| **Exposed path** | Merupakan path yang terekspos dan yang dihit oleh consumer |
 
-## Request transformer
+### Cara akses file dengan protocol file
 
-Mengubah **body request** sebelum diteruskan. Scriptnya mengikuti format **GJSON**: sebuah array berisi object, tempat tiap pasangan berbentuk `"NamaBaru": "path.lama"`.
+Semisal kita memasukkan exposed path `/file-rahasia`, maka kita bisa akses file dengan cara hit `/file-rahasia/nama-file.pdf`
 
-```json
-[
-  {
-    "Name": "name",
-    "Age": "age",
-    "Role": "role",
-    "additional_field": "!Optional"
-  }
-]
-```
 
-Artinya:
+##Protocol SFTP
 
-| Pasangan                          | Hasil                                                           |
-| --------------------------------- | --------------------------------------------------------------- |
-| `"Name": "name"`                  | Field `Name` di hasil diisi dari field `name` pada request      |
-| `"Age": "age"`                    | Field `Age` diisi dari `age`                                    |
-| `"Role": "role"`                  | Field `Role` diisi dari `role`                                  |
-| `"additional_field": "!Optional"` | Awalan `!` berarti **nilai tetap**: field diisi teks `Optional` |
 
-{% hint style="info" %}
-Pola `nama: path` dan awalan `!` ini mirip dengan fungsi [`$GT.transform`](connection/javascript/buat-endpoint-api/ubah-dan-samarkan-data.md#memetakan-ulang-struktur-json-transform) di script JavaScript. Tafsir ini kami simpulkan dari contoh pada materi, jadi uji dulu dengan data Anda.
-{% endhint %}
+![Tampilan Connection file - sftp](/assets/images/file-sftp.png){ .lw-center }
 
-## Response transformer
+### Keterangan
 
-Mengubah **body response** sebelum dikirim ke konsumen. Scriptnya mengikuti format **GJSON**, sama seperti request transformer. Hanya tersedia pada endpoint **HTTP** (tidak pada database dan JavaScript).
+| Field | Isi |
+|---|---|
+| **Name** | Nama bisa diisi bebas |
+| **Protocol** | Pilih opsi File |
+| **Domain** | Merupakan host dari SFTP |
+| **Exposed path** | Merupakan path yang terekspos dan yang dihit oleh consumer |
+| **Username** | Username SFTP |
+| **Password** | Password SFTP |
 
-## Log transformer
+### Cara akses file dengan protocol SFTP
 
-Mengubah isi **log**, baik log request maupun response (misalnya untuk menyembunyikan data sensitif). Scriptnya mengikuti format **GJSON**.
+Semisal kita memasukkan exposed path `/file-rahasia`, maka kita bisa akses file dengan cara hit `/file-rahasia/path-ke-file/nama-file.pdf`
+
+##Protocol S3
+
+
+![Tampilan Connection graphql](/assets/images/file-s3.png){ .lw-center }
+
+### Keterangan
+
+| Field | Isi |
+|---|---|
+| **Name** | Nama bisa diisi bebas |
+| **Protocol** | Pilih opsi File |
+| **Domain** | Merupakan host dari SFTP |
+| **Exposed path** | Merupakan path yang terekspos dan yang dihit oleh consumer |
+| **Bucket** | Name bucket pada S3 yang berisi file kita |
+| **Api Key** | Api Kry S3 |
+| **Token** | Token S3 |
+
+### Cara akses file dengan protocol S3
+
+Semisal kita memasukkan exposed path `/file-rahasia`, maka kita bisa akses file dengan cara hit `/file-rahasia/path-ke-file/nama-file.pdf`
